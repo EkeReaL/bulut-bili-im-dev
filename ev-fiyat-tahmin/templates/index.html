@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ev Fiyat Tahmini</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    p.sub { font-size: 0.9rem; color: #6b7280; margin: 0 0 20px; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .result, .error {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .result { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .result strong { display: block; font-size: 1.35rem; color: #1e40af; margin-top: 4px; }
+    .error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    footer { margin-top: 18px; font-size: 0.78rem; color: #9ca3af; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Ev Fiyat Tahmin Uygulaması</h1>
+    <p class="sub">Evin büyüklüğünü (m²) girerek doğrusal regresyon modeliyle tahmini fiyatı hesaplayın.</p>
+
+    <form method="post">
+      <label for="metrekare">Ev Büyüklüğü (m²)</label>
+      <input
+        id="metrekare"
+        name="metrekare"
+        type="text"
+        inputmode="decimal"
+        placeholder="Örn: 120"
+        value="{{ girilen }}"
+        required
+      >
+      <button type="submit">Fiyat Tahmin Et</button>
+    </form>
+
+    {% if tahmin %}
+      <div class="result">
+        {{ tahmin.m2 }} m² için tahmini fiyat:
+        <strong>{{ tahmin.fiyat }}</strong>
+      </div>
+    {% endif %}
+
+    {% if hata %}
+      <div class="error">{{ hata }}</div>
+    {% endif %}
+
+    <footer>Model: Doğrusal Regresyon (scikit-learn) · Örnek veri setiyle eğitilmiştir</footer>
+  </main>
+</body>
+</html>
